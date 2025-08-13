@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Frontend Mentor | Base Apparel coming soon page</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="logo" src="images/logo.svg" alt="logo" />
+      </header>
+      <picture>
+        <source media="(min-width:768px )" srcset="images/hero-desktop.jpg" />
+        <img src="images/hero-mobile.jpg" alt="" />
+      </picture>
+
+      <section class="coming">
+        <h1 class="coming-title">
+          <span> We're </span><br />
+          coming <br />
+          soon
+        </h1>
+        <p class="descrip">
+          Hello fellow shoppers! We're currently building our new fashion store.
+          Add your email below to stay up-to-date with announcements and our
+          launch deals.
+        </p>
+        <form id="form">
+          <input
+            class="email"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email Address"
+            required
+            aria-required="true"
+          />
+          <p class="mensaje"></p>
+          <img class="error" src="images/icon-error.svg" alt="error" />
+          <button class="submit" type="submit">
+            <img src="images/icon-arrow.svg" alt="icon arrow" />
+          </button>
+        </form>
+      </section>
+    </main>
+    <script>
+      const formEmail = document.getElementById("form");
+      const email = document.querySelector(".email");
+      let mesage = document.querySelector(".mensaje");
+      let singError = document.querySelector(".error");
+
+      function realEmail(email) {
+        const regularExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regularExp.test(email);
+      }
+
+      formEmail.addEventListener("submit", (event) => {
+        const emailValue = email.value;
+        event.preventDefault();
+
+        if (!realEmail(emailValue)) {
+          mesage.innerHTML = "please provide a valid email";
+          mesage.style.color = "var(--Red-500)";
+          singError.style.display = "block";
+        } else {
+          singError.style.display = "none";
+          mesage.innerHTML = "Thanks for register";
+          mesage.style.color = "green";
+          console.log("email register");
+
+          setTimeout(() => {
+            formEmail.submit();
+          }, 2000);
+        }
+      });
+    </script>
+  </body>
+</html>

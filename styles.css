@@ -1,0 +1,175 @@
+:root {
+  /*Primary */
+
+  --Pink-400: hsl(0, 36%, 70%);
+  --Red-500: hsl(0, 93%, 68%);
+
+  /* Neutral */
+
+  --Gray-900: hsl(0, 6%, 24%);
+
+  /* Gradients */
+
+  --Linear-1: hsl(0, 0%, 100%), to hsl(0, 100%, 98%);
+  --Linear-2: hsl(0, 80%, 86%), to hsl(0, 74%, 74%);
+
+  /* weight */
+  --w-400: 400;
+  --w-300: 300;
+  --w-600: 600;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: "Josefin";
+  src: url("fonts/Josefin_Sans/JosefinSans-VariableFont_wght.ttf");
+  font-display: swap;
+}
+
+body {
+  background-image: linear-gradient(
+      135deg,
+      hsla(0, 0%, 100%, 0.9),
+      hsla(0, 100%, 98%, 0.9)
+    ),
+    linear-gradient(135deg, hsla(0, 80%, 86%, 0.8), hsla(0, 74%, 74%, 0.8));
+  background-blend-mode: overlay;
+}
+main {
+  display: flex;
+  flex-direction: column;
+}
+header {
+  padding: 1.8rem;
+}
+.logo {
+  width: 6.2rem;
+}
+picture {
+  display: block;
+  height: auto;
+}
+picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+section {
+  font-family: "josefin";
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  text-align: center;
+  padding: 1rem;
+}
+.coming-title {
+  font-size: clamp(2rem, 1.6rem + 2vw, 6rem);
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  color: var(--Gray-900);
+  letter-spacing: 10px;
+  font-weight: var(--w-600);
+  line-height: 1.1;
+}
+.coming-title span {
+  font-weight: var(--w-300);
+  color: var(--Pink-400);
+}
+.descrip {
+  color: hsla(0, 36%, 70%, 0.9);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+form {
+  max-width: 100%;
+  position: relative;
+  width: 100%;
+}
+input {
+  background: transparent;
+  border: 1px solid var(--Pink-400);
+  padding: 1rem 3.5rem 1rem 1.5rem;
+  border-radius: 2rem;
+  width: 100%;
+}
+input:focus {
+  outline: 1px solid var(--Pink-400);
+}
+input::placeholder {
+  font-family: "josefin";
+  color: hsl(0, 36%, 70%); /* gris rosado */
+  opacity: 0.5;
+  font-size: 0.7rem;
+  margin-left: 0.5rem;
+}
+button {
+  position: absolute;
+  top: 0px;
+  right: 0;
+  padding: 14px 2rem;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  background-color: var(--Pink-400);
+  transition: box-shadow 1s ease;
+}
+.error {
+  position: absolute;
+  top: 10px;
+  right: 80px;
+  bottom: 0;
+  display: none;
+}
+.mensaje {
+  text-align: left;
+  margin: 15px;
+}
+button:hover {
+  box-shadow: 0px 15px 30px 0px rgba(179, 114, 114, 0.6);
+}
+
+@media (min-width: 768px) {
+  main {
+    display: grid;
+    grid-template-areas:
+      " space logo logo space1 img"
+      " space contenido contenido space1 img"
+      " space contenido contenido space1 img";
+    /* grid-template-columns: 1fr auto; /* Two columns */
+    /* grid-template-rows: auto 1fr auto; */
+    grid-template-columns: 150px 2fr 2fr 100px 4fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem; /* Opcional: añade un espacio entre las celdas */
+    background-image: url(images/bg-pattern-desktop.svg);
+  }
+
+  header {
+    grid-area: logo;
+  }
+
+  .logo {
+    width: 10rem;
+  }
+  picture {
+    grid-area: img;
+    height: 100vh;
+  }
+  .coming {
+    grid-area: contenido;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .coming-title {
+    text-align: left;
+  }
+  .descrip {
+    text-align: left;
+  }
+}
